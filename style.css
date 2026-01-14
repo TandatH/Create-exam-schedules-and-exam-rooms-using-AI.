@@ -1,0 +1,85 @@
+:root {
+    --primary: #2563eb;
+    --secondary: #1e40af;
+    --bg: #f3f4f6;
+    --white: #ffffff;
+    --text: #1f2937;
+    --border: #e5e7eb;
+    --success: #16a34a;
+    --warning: #ca8a04;
+    --danger: #dc2626;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0; padding: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+}
+
+header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid var(--border); padding-bottom: 20px; }
+h1 { color: var(--primary); margin: 0; font-size: 1.8rem; }
+h2 { color: var(--secondary); font-size: 1.2rem; margin-top: 0; border-left: 5px solid var(--primary); padding-left: 10px; }
+p { color: #6b7280; margin-top: 5px; }
+
+/* Sections */
+section { margin-bottom: 30px; padding: 25px; background: #f9fafb; border: 1px solid var(--border); border-radius: 8px; }
+
+/* Forms */
+.grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.form-group { display: flex; flex-direction: column; }
+.form-group label { font-weight: 600; font-size: 0.9rem; margin-bottom: 5px; }
+.form-group input, .form-group select { padding: 10px; border: 1px solid var(--border); border-radius: 6px; }
+.border-right { border-right: 1px dashed #ccc; padding-right: 20px; }
+
+/* Tables */
+.table-wrapper { overflow-x: auto; margin-top: 15px; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: #e0f2fe; color: #075985; font-weight: 600; }
+#queueTable th { background: #ffedd5; color: #9a3412; }
+
+/* Buttons */
+button { cursor: pointer; transition: 0.2s; font-family: inherit; }
+.btn-add { background: var(--success); color: white; border: none; padding: 6px 12px; border-radius: 4px; }
+.btn-delete { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; padding: 5px 10px; border-radius: 4px; }
+.btn-generate { width: 100%; background: var(--primary); color: white; padding: 15px; font-size: 1.1rem; border: none; border-radius: 8px; font-weight: bold; }
+.btn-generate:hover { background: var(--secondary); }
+
+/* Queue Actions */
+.queue-actions { display: flex; gap: 15px; margin-top: 20px; }
+.btn-save { flex: 1; background: #f59e0b; color: white; border: none; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 1rem; }
+.btn-save:hover { background: #d97706; }
+.btn-excel { flex: 1; background: #16a34a; color: white; border: none; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 1rem; }
+.btn-excel:hover { background: #15803d; }
+
+/* Analysis Results & Alerts */
+.analysis-result { margin-top: 15px; background: white; padding: 15px; border-radius: 8px; border: 1px solid var(--border); }
+.analysis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; text-align: center; margin-bottom: 15px; }
+.stat-item { background: #f0f9ff; padding: 10px; border-radius: 6px; }
+.stat-value { display: block; font-size: 1.4rem; font-weight: bold; color: var(--primary); }
+.stat-label { font-size: 0.8rem; color: #64748b; }
+
+.alert-box { padding: 12px; border-radius: 6px; font-weight: 500; text-align: center; }
+.alert-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.alert-warning { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+/* Schedule Preview */
+.schedule-day { margin-bottom: 15px; border: 1px solid #bfdbfe; border-radius: 8px; overflow: hidden; }
+.day-header { background: #dbeafe; padding: 8px 15px; font-weight: bold; color: #1e40af; }
+.exam-row { display: flex; padding: 10px 15px; border-bottom: 1px solid #f1f5f9; align-items: center; justify-content: space-between; }
+.exam-row:last-child { border-bottom: none; }
+.exam-time { font-weight: bold; color: #4b5563; min-width: 120px; }
+.exam-subject { font-weight: 600; color: #111827; flex-grow: 1; }
+
+.hidden { display: none; }
+.waiting-text { text-align: center; color: #9ca3af; font-style: italic; }

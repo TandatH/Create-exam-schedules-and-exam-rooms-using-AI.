@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Xếp Lịch Thi & Phòng Thi Thông Minh</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.sheetjs.com/xlsx-0.19.3/package/dist/xlsx.full.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1><i class="fa-solid fa-school"></i> Hệ Thống Xếp Lịch Thi AI - GDPT 2018</h1>
+        <p>Quản lý Lịch thi & Phân chia Phòng thi Toàn trường</p>
+    </header>
+
+    <section class="config-section">
+        <h2>1. Chọn Khối & Thời Gian</h2>
+        <div class="grid-form">
+            <div class="form-group">
+                <label>Chọn Khối Lớp:</label>
+                <select id="gradeSelect" onchange="loadDefaultSubjects()">
+                    <option value="" disabled selected>-- Chọn khối --</option>
+                    <optgroup label="Tiểu Học">
+                        <option value="1">Khối 1</option>
+                        <option value="2">Khối 2</option>
+                        <option value="3">Khối 3</option>
+                        <option value="4">Khối 4</option>
+                        <option value="5">Khối 5</option>
+                    </optgroup>
+                    <optgroup label="THCS">
+                        <option value="6">Khối 6</option>
+                        <option value="7">Khối 7</option>
+                        <option value="8">Khối 8</option>
+                        <option value="9">Khối 9</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Ca Thi:</label>
+                <select id="sessionSelect">
+                    <option value="morning">Buổi Sáng (07:30)</option>
+                    <option value="afternoon">Buổi Chiều (13:30)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Ngày Bắt Đầu:</label>
+                <input type="date" id="startDate">
+            </div>
+        </div>
+    </section>
+
+    <section class="room-section">
+        <h2>2. Phân Tích & Chia Phòng Thi (AI)</h2>
+        <div class="grid-form">
+            <div class="form-group border-right">
+                <label><i class="fa-solid fa-building"></i> Tổng số phòng thi của trường:</label>
+                <input type="number" id="schoolTotalRooms" placeholder="VD: 30" oninput="analyzeRooms()">
+            </div>
+            
+            <div class="form-group">
+                <label>Số lớp của khối này:</label>
+                <input type="number" id="gradeClasses" placeholder="VD: 8" oninput="analyzeRooms()">
+            </div>
+
+            <div class="form-group">
+                <label>Sĩ số TB (HS/Lớp):</label>
+                <input type="number" id="studentsPerClass" value="40" oninput="analyzeRooms()">
+            </div>
+            <div class="form-group">
+                <label>Mật độ (HS/Phòng):</label>
+                <input type="number" id="maxStudentsPerRoom" value="24" oninput="analyzeRooms()">
+            </div>
+        </div>
+
+        <div id="roomAnalysisResult" class="analysis-result">
+            <div class="waiting-text">Vui lòng nhập dữ liệu để tính toán...</div>
+        </div>
+    </section>
+
+    <section class="subject-section">
+        <div class="header-row">
+            <h2>3. Môn Thi (Chuẩn GDPT 2018)</h2>
+            <button class="btn-add" onclick="addNewSubjectRow()"><i class="fa-solid fa-plus"></i> Thêm Môn</button>
+        </div>
+        
+        <div class="table-wrapper">
+            <table id="subjectTable">
+                <thead>
+                    <tr>
+                        <th>Tên Môn</th>
+                        <th>Thời Gian (phút)</th>
+                        <th>Độ Khó (Để xếp lịch)</th>
+                        <th>Xoá</th>
+                    </tr>
+                </thead>
+                <tbody id="subjectList"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="actions">
+        <button class="btn-generate" onclick="generateSchedule()"><i class="fa-solid fa-wand-magic-sparkles"></i> Phân Tích & Tạo Lịch Cho Khối Này</button>
+    </div>
+
+    <section id="resultSection" class="hidden">
+        
+        <h3><i class="fa-solid fa-eye"></i> Xem Trước Lịch Khối Đang Chọn:</h3>
+        <div id="schedulePreview"></div>
+
+        <hr style="margin: 30px 0; border: 0; border-top: 2px dashed #ccc;">
+
+        <h2><i class="fa-solid fa-layer-group"></i> Danh Sách Tổng Hợp (Các khối đã lưu)</h2>
+        <p class="note">Hãy tạo lịch cho từng khối rồi nhấn "Lưu". Cuối cùng nhấn "Xuất Excel" để lấy file toàn trường.</p>
+        
+        <div class="table-wrapper">
+            <table id="queueTable">
+                <thead>
+                    <tr>
+                        <th>Khối</th>
+                        <th>Ca Thi</th>
+                        <th>Tổng HS</th>
+                        <th>Số Phòng Cần</th>
+                        <th>Trạng Thái</th>
+                        <th>Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody id="queueList">
+                    </tbody>
+            </table>
+        </div>
+
+        <div class="queue-actions">
+            <button class="btn-save" onclick="saveCurrentGrade()"><i class="fa-solid fa-floppy-disk"></i> 1. Lưu Khối Này Vào DS</button>
+            <button class="btn-excel" onclick="exportWholeSchoolExcel()"><i class="fa-solid fa-file-excel"></i> 2. Xuất Excel Toàn Trường</button>
+        </div>
+    </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
